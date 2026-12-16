@@ -34,7 +34,7 @@ function snapshot(){
   return JSON.parse(JSON.stringify(server));
 }
 const reactRoot=ReactDOM.createRoot(document.getElementById('native-root'));
-function packageCard(p){return h(PackageCard,{key:p.name,pkg:p,t:k=>k,resolveText:x=>x,newer:nativeUpdates&&p.name===packages[0].name&&p.version==='0.25.0'?'0.28.2':undefined,onOpen:()=>opened++,onSetEnabled:enabled=>{p.enabled=enabled;renderNative();}})}
+function packageCard(p){return h(PackageCard,{key:p.name,pkg:p,t:k=>k,resolveText:x=>x,newer:nativeUpdates&&p.name===packages[0].name&&p.version==='0.25.0'?'0.28.2':undefined,onOpen:()=>opened++,onSetEnabled:(first,second)=>{p.enabled=second??first;renderNative();}})}
 function group(id,title,rows){return h('section',{'data-plugin-group':id,'data-plugin-scope':'global',className:styles.group},h('div',{className:styles.groupHead},h('h3',{className:styles.groupTitle},title)),h('ul',{className:styles.cards},rows.map(packageCard)))}
 function renderNative(){ReactDOM.flushSync(()=>reactRoot.render(h(React.Fragment,null,h('aside',null,h('h2',null,'deepseek'),h('nav',null,h('button',{'aria-label':'插件'},'插件'))),h('main',{className:styles.page},h('h1',{className:'fixture-native-title'},'插件'),group('basic','内置插件配置',[{...packages[1],name:'builtin',title:'子智能体',official:true,availability:'installation'}]),group('extensions','实验性插件',[{...packages[1],name:'official',title:'开发者工具',official:true,availability:'installation'}]),group('bundles','已安装插件',packages)))))}renderNative();
 const remote={

@@ -96,7 +96,7 @@ try {
   function renderDetail(nativeReady) {
     flushSync(() => root.render(React.createElement(PackageDetail, {
       pkg: packageInfo, t: (key, values) => key === 'versionsUpdateLabel' ? `Update to ${values.version}` : key,
-      resolveText: x => x, busy: false, configured: false,
+      resolveText: x => x, busy: false, configured: false, sections: [],
       versions: nativeReady ? { phase: 'done', list: { status: 'listed', versions: [{ version: '1.1.0', bundle: true }] } } : undefined,
       onUpdateVersion: () => { nativeCalls++; },
       renderSlot: (name, props) => React.createElement(client.DetailContribution, {
@@ -117,6 +117,8 @@ try {
     if (nativeUpdates) {
       assert.equal(document.querySelector('.dshpu-primary'), null);
       assert.equal(document.querySelector('.dshpu-badge'), null);
+      const badges = document.querySelectorAll(`.${sdk.prefix}_titleRow .${sdk.prefix}_statusTag`);
+      assert.equal([...badges].filter(badge => badge.textContent === 'statusUpdateAvailable').length, 1);
       updateButtons()[0].click();
     }
   }

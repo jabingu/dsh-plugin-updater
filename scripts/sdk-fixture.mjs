@@ -20,11 +20,12 @@ export async function sdkFixture() {
         if (error instanceof SyntaxError) continue;
         throw error;
       }
-      return source;
+      return source.replace(/\b_deepseek_ai_dsh_client_ui_primitives_client\b/g, '_deepseek_ai_dsh_client_ui_primitives');
     }
     throw new Error(`SDK function unavailable: ${name}`);
   }
-  const raw = client.match(/const css\s*=\s*("(?:[^"\\]|\\.)*"|`(?:[^`\\]|\\.)*`);/);
+  const raw = client.match(/const css\s*=\s*("(?:[^"\\]|\\.)*"|`(?:[^`\\]|\\.)*`);/)
+    ?? client.match(/"src\/client\/PluginManagerPage\.module\.css":\{text:context=>(`(?:[^`\\]|\\.)*`)/);
   if (!raw) throw new Error('SDK CSS unavailable');
   const css = runInNewContext(raw[1], {}, { timeout: 1000 });
   const prefix = css.match(/\.([\w-]+)_cardHead\{/)[1];
@@ -32,6 +33,7 @@ export async function sdkFixture() {
   const nativeUpdateMetadata = /\bupdate:\s*target\.kind/.test(manager) ? { update: 'registry' } : { updatable: true };
   return { version, client, sidebar, manager, css, prefix, nativeUpdates, nativeUpdateMetadata,
     detailFunctions: ['rowRef', 'packageRef', 'DetailTop', 'PackageDetail', 'updateAvailable',
+      ...(client.includes('function UpdateVersionButton(') ? ['UpdateVersionButton'] : []),
       ...(nativeUpdates ? ['versionUpdate', 'updateCandidate', 'installable'] : [])].map(declaration).join('\n'),
     functions: declaration('CardHead') + declaration('PackageCard') };
 }

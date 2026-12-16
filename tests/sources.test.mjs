@@ -17,12 +17,12 @@ test('published metadata admits the supported DSH release line and its Cordis ve
   for (const [name, range] of Object.entries(pkg.peerDependencies)) {
     if (name.startsWith('@deepseek-ai/dsh')) assert.equal(range, dshRange, name);
   }
-  for (const runtime of ['0.2.1-rc.5', '0.2.2-rc.1', '0.2.2-rc.2', '0.2.2-rc.3', '0.2.2-rc.5', '0.2.2']) {
+  for (const runtime of ['0.2.1-rc.5', '0.2.2-rc.1', '0.2.2-rc.2', '0.2.2-rc.3', '0.2.2-rc.5', '0.2.2', '0.3.0-rc.2']) {
     assert.equal(compatibilityReason(pkg, runtime), null);
     assert.equal(semver.satisfies(runtime, dshRange), true, runtime);
   }
-  for (const cordis of ['4.0.5', '4.1.0']) assert.equal(semver.satisfies(cordis, pkg.peerDependencies['@deepseek-ai/cordis']), true);
-  for (const runtime of ['0.2.0-rc.2', '0.2.2-alpha.3', '0.2.3-rc.1', '0.2.3', '0.3.0-rc.1']) {
+  for (const cordis of ['4.0.5', '4.1.0', '4.2.0']) assert.equal(semver.satisfies(cordis, pkg.peerDependencies['@deepseek-ai/cordis']), true);
+  for (const runtime of ['0.2.0-rc.2', '0.2.2-alpha.3', '0.2.3-rc.1', '0.2.3', '0.3.0-rc.1', '0.3.0-rc.3']) {
     assert.match(compatibilityReason(pkg, runtime), /需要 DSH/);
     assert.equal(semver.satisfies(runtime, dshRange), false, runtime);
   }
