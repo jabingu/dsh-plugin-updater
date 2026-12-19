@@ -8,8 +8,8 @@ A plugin update checker for [DeepSeek Harness](https://github.com/deepseek-ai/de
 
 | Item | Current version / requirement |
 | --- | --- |
-| Plugin | `0.1.8` (package: `dsh-plugin-updater`) |
-| DSH | `0.2.1-rc.5`, the `0.2.2` series from `rc.1` onward, or `0.3.0-rc.2` (official desktop app) |
+| Plugin | `0.1.9` (package: `dsh-plugin-updater`) |
+| DSH | `0.2.1-rc.5`, the `0.2.2` series from `rc.1` onward, or the `0.3.0` series from `rc.2` onward (official desktop app) |
 | License | [MIT](./LICENSE) |
 
 ## Features
@@ -66,7 +66,7 @@ For a linked installation, update the original directory, rebuild and restart DS
 
 ### From a package archive
 
-Enter the absolute path of `dsh-plugin-updater-0.1.8.tgz` in the same Add plugin dialog, then install and enable it. Check for an existing installation first.
+Enter the absolute path of `dsh-plugin-updater-0.1.9.tgz` in the same Add plugin dialog, then install and enable it. Check for an existing installation first.
 
 The desktop app manages its own profile; use its plugin page. If you use `dsh web`, run from the plugin directory:
 
@@ -116,6 +116,8 @@ All **80 automated tests pass**, covering plugin scope, npm/GitHub sources, comp
 A single detail-page update action was verified with the official `0.2.1-rc.5`, `0.2.2-rc.1`, `0.2.2-rc.2`, and `0.2.2-rc.5` components. Badge deduplication was also confirmed in the overview and detail page of the local `0.2.2-rc.5` desktop app. The compatibility range introduced in `0.1.5` covers later release candidates and the stable release in the `0.2.2` series. Runtime checks for later versions follow their release.
 
 Version `0.1.8` completed a manual update check in the DSH `0.3.0-rc.2` desktop app. Detail-action deduplication and cancellation passed component and browser checks with that version.
+
+Version `0.1.9` passed the compatibility check and completed a manual update check in the DSH `0.3.0-rc.4` desktop app. Detail-action deduplication and cancellation passed regression checks.
 
 The checker has been enabled and used to discover updates in the official `0.2.1-rc.5` and `0.2.2-rc.1` desktop apps. The group action, sidebar indicator and automatic-check setting were verified. Version `0.1.1` fixes the compatibility block after upgrading DSH and supports Cordis `4.1.0`. Real plugin replacement, activation after restart and recovery on restricted networks still require verification. See the [verification record](./docs/verification.md) (Chinese).
 
